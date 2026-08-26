@@ -7,11 +7,11 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function AnimatedName() {
   const isMobile = useIsMobile();
-  let firstName = 'IFEANYI'.split('');
-  let lastName = 'EMMANUEL'.split('');
+  const firstName = 'IFEANYI'.split('');
+  const lastName = 'EMMANUEL'.split('');
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center w-full">
       {/* Desktop Layout */}
       {!isMobile && (
         <div>
@@ -19,7 +19,7 @@ export default function AnimatedName() {
             <div className="w-full">
               <LetterAnimate
                 data={firstName}
-                className="text-[8rem] sm:text-[9rem] md:text-[10rem] lg:text-[12rem] xl:text-[14rem] font-bold text-gray-400 leading-[0.85] tracking-tighter"
+                className="text-[8rem] sm:text-[9rem] md:text-[10rem] lg:text-[12rem] xl:text-[14rem] font-bold text-gray-400 hover:text-white leading-[0.85] tracking-tighter transition-colors duration-500"
               />
             </div>
             <RollingTitles />
@@ -27,7 +27,7 @@ export default function AnimatedName() {
 
           <LetterAnimate
             data={lastName}
-            className="text-[8rem] sm:text-[9rem] md:text-[10rem] lg:text-[12rem] xl:text-[14rem] font-bold text-gray-400 leading-[0.85] tracking-tighter"
+            className="text-[8rem] sm:text-[9rem] md:text-[10rem] lg:text-[12rem] xl:text-[14rem] font-bold text-gray-400 hover:text-white leading-[0.85] tracking-tighter transition-colors duration-500"
           />
         </div>
       )}
