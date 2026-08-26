@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Heart } from 'lucide-react';
 import { getLikeStatus, toggleLike } from '@/lib/actions/like-actions';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/components/ui/use-toast';
+import { useToast } from '@/hooks/use-toast';
 
 interface LikeButtonProps {
   postId: string;
