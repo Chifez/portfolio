@@ -11,7 +11,7 @@ interface LogoProps {
 
 export default function Logo({
   className = '',
-  size = 30,
+  size = 36,
   color = '#6b7280',
   showRing = true,
 }: LogoProps) {

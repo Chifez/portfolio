@@ -7,19 +7,18 @@ import { getSiteUrl } from '@/lib/helpers';
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: 'Nwosu Emmanuel | Full Stack Developer',
+    default: 'Nwosu Emmanuel | Frontend Engineer & AI Interfaces',
     template: '%s | Nwosu Emmanuel',
   },
   description:
-    'Full Stack Developer specializing in React, Next.js, and modern web technologies. Building beautiful, performant, and user-friendly web applications.',
+    'Frontend & Full Stack Engineer specializing in React, Next.js, Svelte, AI Interfaces, and modern web architectures. Building beautiful, performant, and user-friendly web experiences.',
   keywords: [
-    'Full Stack Developer',
+    'Frontend Engineer',
+    'AI Engineer',
     'React Developer',
     'Next.js Developer',
+    'Svelte Developer',
     'Web Developer',
-    'Frontend Developer',
-    'Backend Developer',
-    'JavaScript Developer',
     'TypeScript Developer',
     'Portfolio',
     'Web Development',
@@ -36,24 +35,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: getSiteUrl(),
-    title: 'Nwosu Emmanuel | Full Stack Developer',
+    title: 'Nwosu Emmanuel | Frontend Engineer & AI Interfaces',
     description:
-      'Full Stack Developer specializing in React, Next.js, and modern web technologies. Building beautiful, performant, and user-friendly web applications.',
+      'Frontend & Full Stack Engineer specializing in React, Next.js, Svelte, AI Interfaces, and modern web architectures.',
     siteName: 'Nwosu Emmanuel Portfolio',
     images: [
       {
         url: '/opengraph-image.png',
         width: 1200,
         height: 630,
-        alt: 'Nwosu Emmanuel - Full Stack Developer',
+        alt: 'Nwosu Emmanuel - Frontend Engineer & AI Interfaces',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nwosu Emmanuel | Full Stack Developer',
+    title: 'Nwosu Emmanuel | Frontend Engineer & AI Interfaces',
     description:
-      'Full Stack Developer specializing in React, Next.js, and modern web technologies.',
+      'Frontend & Full Stack Engineer specializing in React, Next.js, Svelte, AI Interfaces, and modern web architectures.',
     images: ['/twitter-image.png'],
     site: '@chifez4u',
     siteId: '@chifez4u',
@@ -79,8 +78,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="bg-[#111111] text-gray-300">
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+      <body className="bg-[#0c0d10] text-gray-200 antialiased selection:bg-cyan-500/30 selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>
