@@ -11,7 +11,6 @@ interface RollingTitlesProps {
 export function RollingTitles({ className }: RollingTitlesProps) {
   const titles = [
     'FRONTEND ENGINEER',
-    'FULLSTACK ENGINEER',
     'SOFTWARE ENGINEER',
   ];
 
@@ -25,8 +24,8 @@ export function RollingTitles({ className }: RollingTitlesProps) {
       <div className="perspective-1000 h-full w-full flex items-center overflow-hidden">
         <RollingText
           titles={titles}
-          interval={3000}
-          className="font-extrabold text-[1.7rem] md:text-xl lg:text-2xl"
+          interval={2800}
+          className="font-extrabold text-[1.7rem] md:text-xl lg:text-2xl text-gray-300"
         />
       </div>
     </div>

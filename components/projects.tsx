@@ -1,20 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Head from 'next/head';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import { Bot, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useNavigation } from '@/lib/context/navigation-context';
 import { useCursorStore } from '@/lib/store/cursor-store';
 import { Project } from '@/lib/types';
 import { projects } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import ProjectCursor from './project-cursor';
-
-const projectImageSources = Array.from(
-  new Set(projects.map((project) => project.image).filter(Boolean))
-);
+import { useAgentStore } from '@/lib/store/agent-store';
 
 type ProjectRowProps = {
   project: Project;
@@ -33,6 +29,7 @@ function ProjectRow({
   onPreview,
   isMobile,
 }: ProjectRowProps) {
+  const { openAgent } = useAgentStore();
   const imageSrc = project.image ?? '/placeholder.svg';
 
   const handlePointerEnter = () => {
@@ -45,116 +42,121 @@ function ProjectRow({
     onPreview(null);
   };
 
+  const handleAskAgent = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    openAgent(`Tell me about the ${project.title} project and its technical architecture`);
+  };
+
   return (
-    <motion.div
-      layout
-      transition={{ layout: { duration: 0.45, ease: [0.23, 1, 0.32, 1] } }}
-      className="border-b border-white/10 transition-all duration-500 ease-[cubic-bezier(0.22,0.68,0,1.01)]"
-    >
-      <motion.button
+    <div className="w-full border-b border-white/10 transition-colors duration-300 hover:border-white/20">
+      {/* Clickable Header Row Button */}
+      <button
         type="button"
-        layout
-        className="relative w-full cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,0.68,0,1.01)]"
+        className="w-full flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer py-5 sm:py-6 md:py-8 px-1 sm:px-4 focus:outline-none"
         onClick={() => onToggle(index)}
         onMouseEnter={handlePointerEnter}
         onMouseLeave={handlePointerLeave}
         onFocus={handlePointerEnter}
         onBlur={handlePointerLeave}
-        transition={{ layout: { duration: 0.45, ease: [0.23, 1, 0.32, 1] } }}
       >
-        <div
-          className={cn(
-            'overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,0.68,0,1.01)]',
-            isActive ? 'py-6 md:py-8' : 'py-10 md:py-12'
-          )}
-        >
-          <motion.h2
-            layout
-            animate={{ opacity: isActive ? 0.2 : 1 }}
-            transition={{ duration: 0.3 }}
+        <div className="flex items-center gap-3 sm:gap-6 min-w-0 flex-1">
+          <span className="text-xs sm:text-sm font-mono text-gray-500 flex-shrink-0">
+            0{index + 1}
+          </span>
+          <h3
             className={cn(
-              'text-3xl md:text-5xl font-bold uppercase tracking-tight text-center transition duration-300',
-              isActive ? 'text-white' : 'text-white/80'
+              'text-xl sm:text-3xl md:text-5xl font-bold uppercase tracking-tight transition-colors duration-300 truncate',
+              isActive ? 'text-white' : 'text-gray-300 hover:text-white'
             )}
           >
             {project.title}
-          </motion.h2>
+          </h3>
         </div>
 
-        <motion.div
-          aria-hidden="true"
-          initial={false}
-          animate={{ opacity: isActive ? 0.35 : 0 }}
-          transition={{ duration: 0.3 }}
-          className="pointer-events-none absolute inset-0 -z-10 bg-black"
-        />
+        <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+          <span className="hidden md:inline-block text-xs font-mono text-gray-500 uppercase">
+            {project.technologies.slice(0, 3).join(' • ')}
+          </span>
+          <span className="text-base sm:text-lg font-mono text-gray-400 w-5 sm:w-6 text-center">
+            {isActive ? '−' : '+'}
+          </span>
+        </div>
+      </button>
 
-        <AnimatePresence initial={false}>
-          {isActive && (
-            <motion.div
-              key="expanded"
-              layout
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="relative w-full overflow-visible"
-            >
-              <div className="relative flex flex-col items-center gap-6 md:gap-8 pb-12 md:pb-16 pt-12 md:pt-32">
-                <div className="md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2 md:-translate-y-[60%] w-full flex justify-center">
-                  <div className="relative w-[90vw] aspect-video overflow-hidden rounded-2xl border border-white/20 bg-black/30 shadow-lg shadow-black/40 md:w-[20rem]">
-                    <Image
-                      src={imageSrc}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 20rem"
-                      className="object-cover"
-                      priority
-                      loading="eager"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-3xl md:text-5xl font-semibold uppercase tracking-tight text-white text-center">
-                  {project.title}
-                </h3>
-                <div className="flex flex-wrap justify-center gap-3 uppercase tracking-[0.25em] text-[10px] md:text-xs text-gray-200">
+      {/* Expanded Panel */}
+      <AnimatePresence initial={false}>
+        {isActive && (
+          <motion.div
+            key="expanded"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+            className="w-full overflow-hidden"
+          >
+            <div className="w-full pt-3 pb-6 sm:pb-8 px-1 sm:px-4 flex flex-col md:flex-row gap-6 md:gap-8 items-start border-t border-white/5">
+              {/* Visual Preview Image */}
+              <div className="relative w-full md:w-80 aspect-video rounded-xl overflow-hidden glass-panel border border-white/10 flex-shrink-0 bg-black/40">
+                <Image
+                  src={imageSrc}
+                  alt={project.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Project Description & Action Buttons */}
+              <div className="flex-1 w-full flex flex-col gap-4">
+                <p className="text-xs sm:text-sm md:text-base text-gray-300 leading-relaxed">
+                  {project.description}
+                </p>
+
+                {/* Tech stack badges */}
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
                   {project.technologies.map((tech) => (
                     <span
-                      key={`${project.title}-${tech}`}
-                      className="rounded-full border border-white/30 px-5 py-1 bg-white/5"
+                      key={tech}
+                      className="text-[10px] sm:text-[11px] font-mono px-2.5 sm:px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                <p className="max-w-3xl text-center text-sm md:text-base text-gray-300 leading-relaxed px-4 md:px-12">
-                  {project.description}
-                </p>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                    }}
-                    className="mt-4 inline-flex items-center rounded-full border border-white/40 px-6 py-2 text-xs uppercase tracking-[0.25em] text-white transition hover:bg-white hover:text-black"
+
+                {/* Actions: Live Demo + Ask Agent */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-gray-200 transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleAskAgent}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full glass-panel border border-white/20 hover:border-white/40 text-xs font-mono text-gray-200 hover:text-white transition-all"
                   >
-                    Visit project
-                  </a>
-                )}
+                    <Bot className="w-3.5 h-3.5" />
+                    <span>Ask Agent about this project</span>
+                  </button>
+                </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
-    </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
 export default function Projects() {
   const isMobile = useIsMobile();
-  const { navigateTo } = useNavigation();
   const projectImage = useCursorStore((state) => state.projectImage);
   const setProjectImage = useCursorStore((state) => state.setProjectImage);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -175,58 +177,44 @@ export default function Projects() {
     if (isMobile) {
       setProjectImage(null);
     }
-
-    return () => {
-      setProjectImage(null);
-    };
+    return () => setProjectImage(null);
   }, [isMobile, setProjectImage]);
 
   return (
-    <>
-      <Head>
-        {projectImageSources.map((source) => (
-          <link key={source} rel="preload" as="image" href={source} />
-        ))}
-      </Head>
-      <section className="relative py-16 md:py-24 lg:py-28">
-        <div className="px-0">
-          <motion.h1
-            className="text-5xl md:text-7xl font-bold text-center tracking-tighter"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: isMobile ? 0.7 : 0.5 }}
-          >
-            PROJECTS ({projects.length})
-          </motion.h1>
-
-          <div className="mt-12 border-t border-white/10">
-            {projects.map((project: Project, index: number) => (
-              <ProjectRow
-                key={project.title}
-                project={project}
-                index={index}
-                isActive={expandedIndex === index}
-                onToggle={handleToggle}
-                onPreview={handlePreview}
-                isMobile={isMobile}
-              />
-            ))}
-          </div>
-
-          <motion.div
-            className="text-center mt-16 text-gray-500 text-sm px-4 md:px-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            Should I count this website as my project?{' '}
-            <span onClick={() => navigateTo('contact')} className="underline">
-              Lemme know
-            </span>
-          </motion.div>
+    <section
+      id="projects"
+      className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div className="w-full flex flex-col mb-8 sm:mb-10">
+        <div className="flex items-center gap-2 text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Selected Work & Engineering Lab</span>
         </div>
-      </section>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+            PROJECTS ({projects.length})
+          </h2>
+          <p className="text-xs font-mono text-gray-400 max-w-xs">
+            Interactive showcase of AI interfaces, developer tools, and fullstack platforms.
+          </p>
+        </div>
+      </div>
+
+      <div className="w-full border-t border-white/10">
+        {projects.map((project: Project, index: number) => (
+          <ProjectRow
+            key={project.title}
+            project={project}
+            index={index}
+            isActive={expandedIndex === index}
+            onToggle={handleToggle}
+            onPreview={handlePreview}
+            isMobile={isMobile}
+          />
+        ))}
+      </div>
+
       <ProjectCursor projectImage={projectImage ?? undefined} />
-    </>
+    </section>
   );
 }
