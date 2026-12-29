@@ -831,21 +831,21 @@ function HomePage() {
               <div className="pr-col pr-fuzzy">
                 <p className="mono pr-step">i. Fuzzy input</p>
                 <pre className="pr-raw">
-                  <span>TRF/FRM CHIDI O/ACCESS/REF88213</span>
+                  <span>14/03/2026 GTB · JAN–MAR.PDF</span>
                   {'\n'}
-                  <span>NGN250,000.00 CR  09:42:31</span>
+                  <span>SALARY/ACME NG · NGN250,000.00 CR</span>
                   {'\n'}
-                  <span>TRF/TO CHIDI OKAFOR/GTB/MOB</span>
+                  <span>14/03/2026 GTB · MAR–JUN.PDF</span>
                   {'\n'}
-                  <span>NGN250,000.00 DR  09:42:07</span>
+                  <span>SALARY/ACME NG · NGN250,000.00 CR</span>
                   {'\n'}
-                  <span>POS/SHOPRITE LEKKI/4402**</span>
+                  <span>15/03/2026 STAMP DUTY / EMTL</span>
                   {'\n'}
-                  <span>NGN18,450.00 DR</span>
+                  <span>NGN50.00 DR</span>
                 </pre>
                 <p className="pr-cap">
-                  A real bank narration. Truncated, cryptic, and — read naively — ₦250k of
-                  “revenue”.
+                  Overlapping bank PDFs. Read naively, the same March salary counts twice — ₦250k of
+                  phantom income.
                 </p>
               </div>
               <div className="pr-col pr-typed">
@@ -854,41 +854,41 @@ function HomePage() {
                   <span>{'{'}</span>
                   {'\n'}
                   <span>
-                    {'  '}"type": <b>"transfer"</b>,
+                    {'  '}"direction": <b>"credit"</b>,
                   </span>
                   {'\n'}
                   <span>
-                    {'  '}"amount_kobo": <b>25000000</b>,
+                    {'  '}"category": <b>"income/salary"</b>,
                   </span>
                   {'\n'}
                   <span>
-                    {'  '}"counterparty": <b>"self"</b>,
+                    {'  '}"amount_ngn": <b>250000.00</b>,
                   </span>
                   {'\n'}
                   <span>
-                    {'  '}"linked_to": <b>"tx_0907"</b>,
+                    {'  '}"sha256": <b>"9f4c…a81e"</b>,
                   </span>
                   {'\n'}
                   <span>
-                    {'  '}"Δt_seconds": <b>24</b>
+                    {'  '}"seen_in_db": <b>true</b>
                   </span>
                   {'\n'}
                   <span>{'}'}</span>
                 </pre>
-                <p className="pr-cap">The model’s only job: produce this, or fail the schema.</p>
+                <p className="pr-cap">Header mapping + deterministic normalizer produce one canonical hash.</p>
               </div>
               <div className="pr-col pr-kernel">
                 <p className="mono pr-step">iii. Deterministic kernel</p>
                 <div className="pr-out">
-                  <p className="mono">internal_transfer → non-taxable</p>
+                  <p className="mono">duplicate_hash → dropped before tax</p>
                   <p className="pr-big">
                     ₦<span className="pr-num">0.00</span>
                   </p>
-                  <p className="mono">added to taxable income · exact decimals · no model inside</p>
+                  <p className="mono">duplicate income added · Tax Act 2025 · zero AI inside</p>
                 </div>
                 <p className="pr-cap">
                   Same shape in all four systems: tax maths, diagram layout, token checks,
-                  citations.
+                  dispatch locks.
                 </p>
               </div>
               <div className="pr-wire" aria-hidden="true" />
@@ -1034,8 +1034,15 @@ function HomePage() {
             <a href={SITE.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
-            <a href={SITE.linkedin}>LinkedIn ↗</a>
-            <a href={SITE.resume}>Résumé ↗</a>
+            <a href={SITE.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href={SITE.twitter} target="_blank" rel="noreferrer">
+              X / Twitter ↗
+            </a>
+            <a href={SITE.resume} target="_blank" rel="noreferrer">
+              Résumé ↗
+            </a>
             <span>{SITE.copyright}</span>
           </footer>
         </section>

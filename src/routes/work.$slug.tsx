@@ -212,6 +212,16 @@ function CaseStudyPage() {
                 {deepDive.attributionNote && (
                   <p className="cs-note cs-reveal">{deepDive.attributionNote}</p>
                 )}
+                {deepDive.gallery && deepDive.gallery.length > 0 && (
+                  <div className="cs-gallery cs-reveal">
+                    {deepDive.gallery.map((shot) => (
+                      <figure key={shot.src} className="cs-shot">
+                        <img src={shot.src} alt={shot.alt} />
+                        <figcaption className="mono">{shot.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </section>

@@ -64,6 +64,7 @@ export interface ProjectCaseStudy {
     measured: { figure: string; detail: string }[]
     openTargets: string[]
     attributionNote?: string
+    gallery?: { src: string; alt: string; caption: string }[]
   }
 }
 
@@ -83,8 +84,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://meetlite.app',
     media: {
       type: 'image',
-      src: '/assets/meetlite-backdrop.jpg',
-      alt: 'Matte-black edge relay node with broadcast cables and fiber filaments',
+      src: '/assets/meetlite-live.jpg',
+      alt: 'Live capture of meetlite.app in dark mode showing video conferencing and multiplayer architecture whiteboard',
     },
     reel: {
       caseNumber: 'Case file 01',
@@ -208,6 +209,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Run real multi-VU capacity benchmarks before claiming any CCU figure (earlier 216 req/s, 2,800 ws/s, and 50-transport figures remain explicitly invalidated).',
         'Resolve failing unit test flagged in the root verification report before cutting production release.',
         'Automate Ed25519 JWKS rotation through Cloudflare KV for zero-restart key swaps.',
+      ],
+      gallery: [
+        {
+          src: '/assets/meetlite-room.jpg',
+          alt: 'MeetLite multiplayer whiteboard with live cursors and video call participant tiles',
+          caption: 'Live capture from meetlite.app — multiplayer architecture whiteboard alongside WebRTC participant tiles',
+        },
       ],
     },
   },
@@ -483,8 +491,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tags: 'Financial systems · Deterministic AI',
     year: '2026',
     role: 'Creator and lead architect · solo',
-    stack: 'TanStack Start, PostgreSQL, Drizzle, pgvector, OpenAI API',
-    status: 'Built · deterministic Nigerian tax kernel',
+    stack: 'TanStack Start, PostgreSQL, Drizzle, pgvector, pg-boss, Cloudflare R2, pdfjs-dist, Tesseract.js',
+    status: 'Deployed on taxbracketai.com (Railway paused) · public repo',
     repoUrl: 'https://github.com/Chifez/tax-bracket',
     repoLabel: 'github.com/Chifez/tax-bracket',
     media: {
@@ -494,97 +502,128 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     reel: {
       caseNumber: 'Case file 04',
-      wallHeadline: 'Transfers between your own accounts tripled the tax owed.',
+      wallHeadline: 'Scanned bank PDFs break parsers — and overlapping uploads double-count tax.',
       wallBody:
-        'Messy Nigerian bank statements carry truncated narrations. Read naively, moving ₦250k between your own accounts looks like revenue.',
-      rejectedA: 'Ask the LLM to calculate the final tax liability',
-      rejectedB: 'Store naira amounts as JavaScript floats',
-      acceptedPrefix: 'Extract typed transactions; compute in a ',
-      acceptedHighlight: 'zero-LLM kernel',
-      acceptedSuffix: ' using kobo integers and 60-second internal transfer linking',
-      cost: 'Rigid transaction schemas and statutory tables to maintain per Finance Act.',
+        'Nigerian bank statements arrive as scanned PDFs, CSVs, and spreadsheets with wildly different column layouts. Ask an LLM to extract rows and compute tax and it hallucinates the numbers.',
+      rejectedA: 'Let GPT-4o extract every transaction and calculate the final tax',
+      rejectedB: 'Rely on pdfjs text extraction alone and assume users never re-upload overlapping months',
+      acceptedPrefix: 'The model maps only the ',
+      acceptedHighlight: 'header row',
+      acceptedSuffix: '. Spatial coordinate math + 3-worker Tesseract OCR extract rows; SHA-256 hashes drop duplicates; a zero-AI kernel runs Nigeria Tax Act 2025',
+      cost: 'More moving parts — R2 uploads, pg-boss workers, and Tesseract worker teardown to avoid memory leaks.',
       metrics: [
-        { value: 0, label: 'LLM calls inside the tax kernel' },
-        { value: 6, label: 'progressive bands applied deterministically' },
-        { value: 60, label: 's window linking self-transfers' },
+        { value: 0, label: 'AI calls inside tax-calculator.ts' },
+        { value: 6, label: 'Nigeria Tax Act 2025 bands (0%–25%)' },
+        { value: 3, label: 'parallel Tesseract OCR workers on scanned PDFs' },
       ],
     },
     deepDive: {
       subtitle:
-        'Extracts messy Nigerian bank statements with an LLM + Zod schema, retrieves statutory Finance Act clauses via pgvector, and computes personal and company income tax in a pure deterministic kernel.',
+        'Parses messy Nigerian bank statements (PDF, CSV, XLSX) with tiered spatial extraction + Tesseract OCR, deduplicates overlapping uploads via SHA-256, and computes Nigeria Tax Act 2025 liability in a zero-AI deterministic kernel.',
       pullQuote: 'Never ask an LLM to do arithmetic.',
       why: [
-        'Tax compliance demands exact, auditable maths, but real inputs are messy PDFs and CSVs with truncated narrations like TRF/FRM CHIDI O/ACCESS/REF88213.',
-        'General accounting tools lack Nigeria’s statutory rules (consolidated relief allowance, minimum tax, pension deductions), while chatbots hallucinate arithmetic that fails audits.',
+        'Nigerian taxpayers deal with statements from GTBank, Access, UBA, Zenith, and First Bank — each with different date formats, split or signed debit/credit columns, truncated narrations, and image-only scanned PDFs.',
+        'General accounting tools don’t implement the Nigeria Tax Act 2025 (effective January 1, 2026: ₦800k zero-rate threshold, 0%–25% progressive bands, and Rent Relief capped at ₦500k), while chatbots hallucinate arithmetic that fails audits.',
       ],
       constraints: [
-        { label: 'Correctness', detail: 'Zero arithmetic hallucination. Every number must be deterministic, reproducible, and backed by a statutory citation.' },
-        { label: 'Money maths', detail: 'All currency stored in scaled kobo integers and exact decimals — never IEEE-754 floats.' },
+        { label: 'Zero-AI maths', detail: 'tax-calculator.ts is strictly deterministic — no LLM calls, no estimation. GPT-4o explains precomputed aggregates grounded by pgvector chunks.' },
+        { label: 'Scanned PDFs', detail: 'Many Nigerian bank exports are flat image PDFs where pdfjs-dist extracts under 50 characters and requires automatic OCR fallback.' },
+        { label: 'Overlapping uploads', detail: 'Users routinely upload Jan–Mar and Mar–Jun statements; March transactions must never be counted twice.' },
       ],
       architectureSteps: [
-        { step: '01', title: 'Unstructured bank statement (PDF / CSV)', detail: 'Ingests cryptic narrations with transfer codes, names, and bank fee strings.' },
-        { step: '02', title: 'Semantic extractor (LLM + Zod)', detail: 'Normalises narrations into typed transactions and classifies revenue, deductible expenses, and transfers.' },
-        { step: '03', title: 'Internal transfer linker + pgvector citations', detail: 'Links matching debits and credits within 60 seconds as non-taxable self-transfers; retrieves PITA, CITA, and Finance Act clauses.' },
-        { step: '04', title: 'Deterministic tax kernel (zero LLM)', detail: 'Computes gross income, CRA, deductions, progressive brackets (7, 11, 15, 19, 21, 24%), and statutory minimum tax in exact decimals.' },
+        { step: '01', title: 'R2 upload → pg-boss worker queue', detail: 'Bank statements upload to Cloudflare R2 and enqueue a durable parse job processed asynchronously by scripts/worker.ts.' },
+        { step: '02', title: 'Tiered PDF spatial parser + OCR', detail: 'Tier 1 extracts text coordinates in parallel via pdfjs-dist (virtual Y page offsets of 10,000). If <50 chars return, Tier 2 renders pages at 2× and runs a 3-worker Tesseract.js scheduler with guaranteed cleanup.' },
+        { step: '03', title: 'Header-only LLM → bounding-box extraction', detail: 'detectHeadersWithLLM identifies only the header row and maps columns. Deterministic geometry assigns every word by horizontal center point (itemCenterX) into structured rows.' },
+        { step: '04', title: 'Zero-AI normalizer & SHA-256 deduplicator', detail: 'Regex rules classify salary, stamp duty/EMTL, COT, PenCom, NHF, and NIP/NIBSS transfers. SHA-256 hashes (date|amount|direction|bank|desc[:50]) deduplicate both in-batch and against existing Postgres rows.' },
+        { step: '05', title: 'Nigeria Tax Act 2025 kernel + pgvector RAG', detail: 'calculateTaxLiability applies the 6 progressive bands (0%, 15%, 18%, 21%, 23%, 25%), Rent Relief (min ₦500k or 20% of rent), Pension (8%), and NHF (2.5%), while pgvector cosine retrieval grounds chat explanations.' },
       ],
       adrs: [
         {
           id: 'ADR-01',
-          title: 'Two-tier extraction & deterministic kernel',
-          context: 'Who computes the final tax liability?',
+          title: 'Header-only LLM + spatial bounding-box extraction',
+          context: 'How do we parse inconsistent Nigerian bank table layouts without sending thousands of rows through an LLM?',
           accepted: {
-            name: 'LLM extracts typed rows; pure TypeScript kernel computes tax',
-            reason: 'Separates fuzzy text reading from auditable arithmetic.',
+            name: 'LLM detects header row & column mapping; deterministic X/Y bucketing extracts rows',
+            reason: 'Cuts token cost dramatically and guarantees every extracted number matches the document verbatim.',
           },
           rejected: {
-            name: 'Prompting the LLM for the final figure',
-            reason: 'Hallucinated maths fails audits immediately.',
+            name: 'Feeding raw PDF pages to GPT-4o to output JSON rows',
+            reason: 'Expensive on multi-page statements and prone to silently dropping or hallucinating rows.',
           },
-          cost: 'Strict transaction schemas and statutory tables to maintain.',
+          cost: 'Maintaining row-bucketing heuristics and multi-line narration merging.',
         },
         {
           id: 'ADR-02',
-          title: 'pgvector statutory retrieval',
-          context: 'Where do legal citations for deductions come from?',
+          title: 'Tiered pdfjs-dist → 3-worker Tesseract OCR fallback',
+          context: 'What happens when a customer uploads a scanned, image-only bank statement PDF?',
           accepted: {
-            name: 'Chunked Finance Acts, PITA & CITA indexed in pgvector',
-            reason: 'Every deduction cites its exact statutory section.',
+            name: 'Automatic fallback when Tier 1 yields <50 chars, terminating workers in finally',
+            reason: 'Handles both native digital statements fast and scanned statements reliably without leaking OCR workers.',
           },
           rejected: {
-            name: 'Stuffing entire legislation into every prompt',
-            reason: 'Expensive, noisy, and imprecise.',
+            name: 'Rejecting scanned PDFs or running OCR on every upload',
+            reason: 'Rejecting breaks real user statements; always running OCR wastes CPU on clean digital PDFs.',
           },
-          cost: 'Embedding and re-indexing whenever a new Finance Act passes.',
+          cost: 'Worker container memory footprint (a FastAPI + pdfplumber Tier-3 fallback microservice exists in-repo, not yet wired in).',
         },
         {
           id: 'ADR-03',
-          title: 'Scaled kobo integers & exact decimals',
-          context: 'How is currency represented inside the kernel?',
+          title: 'SHA-256 cross-statement deduplication',
+          context: 'How do we prevent double-counting when a user uploads overlapping date ranges?',
           accepted: {
-            name: 'Kobo integers + exact decimal helpers',
-            reason: 'Prevents 0.1 + 0.2 drift from breaking filing reconciliation.',
+            name: 'Deterministic SHA-256 hash checked in-batch and against existing user rows in Postgres',
+            reason: 'Idempotent statement ingestion across re-uploads without asking users to trim PDFs manually.',
           },
           rejected: {
-            name: 'JavaScript floats',
-            reason: 'Silent rounding errors compound across hundreds of rows.',
+            name: 'Blindly inserting every parsed row per upload',
+            reason: 'Overlapping months silently double taxable income.',
           },
-          cost: 'Explicit arithmetic helpers across every calculation step.',
+          cost: 'Identical same-day, same-amount, same-narration transactions can collide if bank refs are truncated.',
+        },
+        {
+          id: 'ADR-04',
+          title: 'Zero-AI Nigeria Tax Act 2025 kernel + pgvector RAG',
+          context: 'Who computes tax liability and reliefs versus who explains them in chat?',
+          accepted: {
+            name: 'Pure TypeScript tax-calculator.ts for all numbers + pgvector cosine retrieval for chat grounding',
+            reason: 'Auditable brackets (0%–25%), Rent Relief, Pension, NHF, and threshold flags — zero arithmetic hallucination.',
+          },
+          rejected: {
+            name: 'Asking GPT-4o to calculate tax directly from context',
+            reason: 'Mixes up old PITA/CRA brackets with the 2026 Nigeria Tax Act rates and hallucinates totals.',
+          },
+          cost: 'Keeping statutory tables and RAG knowledge chunks in sync with Finance Act updates.',
         },
       ],
       incidents: [
         {
-          tag: 'Bug · Classification',
-          title: 'The internal transfer trap',
-          body: 'Moving money between a user’s own Access and GTBank accounts counted as fresh revenue and tripled calculated tax liability. Matching debit/credit pairs within 60 seconds with identical kobo amounts and counterparty metadata flags them cleanly as non-taxable internal transfers.',
+          tag: 'Parsing · Real-World Input',
+          title: 'Image-only bank statements returning empty text',
+          body: 'Several Nigerian bank PDFs embed statements as rasterized images, returning fewer than 50 characters from pdfjs-dist. Adding a Tier-2 fallback that rasterizes pages at 2× scale and runs up to 3 parallel Tesseract.js workers — rebuilding word bounding boxes with virtual page offsets so the exact same column-bucketing code works unchanged — solved scanned uploads without splitting the downstream pipeline.',
+        },
+        {
+          tag: 'Honesty Note · Open Gaps',
+          title: 'No automated test suite yet & Railway hosting paused',
+          body: 'TaxBracket AI was live at taxbracketai.com on Railway (paused while unpaid), and while the parser, normalizer, deduplicator, pg-boss worker, and tax kernel are all built in Chifez/tax-bracket, there are still zero unit/integration test files in the repo and Tier-3 Python fallback isn’t wired in yet.',
         },
       ],
       measured: [
-        { figure: '0', detail: 'LLM calls inside the tax computation kernel' },
-        { figure: '6', detail: 'progressive tax brackets (7–24%) applied deterministically' },
+        { figure: '0', detail: 'LLM calls inside tax-calculator.ts (strictly deterministic)' },
+        { figure: '6', detail: 'Nigeria Tax Act 2025 brackets (0%, 15%, 18%, 21%, 23%, 25%)' },
+        { figure: '3', detail: 'parallel Tesseract.js OCR workers with guaranteed termination' },
+        { figure: '100', detail: 'row batch size for Postgres transaction inserts with SHA-256 dedup' },
       ],
       openTargets: [
-        'Run a categorisation accuracy benchmark on a labelled corpus of real Nigerian bank statements.',
-        'Automate statutory table updates for each new Finance Act.',
+        'Add Vitest unit & fixture tests covering tax-calculator.ts, normalizer.ts, and deduplicator.ts (0 test files today).',
+        'Wire the existing Python pdfplumber microservice as Tier-3 fallback when OCR yields <50 chars.',
+        'Re-enable Railway hosting for taxbracketai.com or migrate alongside the portfolio.',
+      ],
+      gallery: [
+        {
+          src: '/assets/taxbracket-ui.png',
+          alt: 'TaxBracket AI web application interface for Nigerian bank statements and tax filings',
+          caption: 'TaxBracket AI interface — statement upload, chat analysis, and Nigeria Tax Act 2025 filing reports',
+        },
       ],
     },
   },

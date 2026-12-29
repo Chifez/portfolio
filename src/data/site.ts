@@ -19,8 +19,9 @@ export const SITE = {
   location: 'Lagos, Nigeria',
   email: 'nwosuifeanyiemmanuel01@gmail.com',
   github: 'https://github.com/Chifez',
-  linkedin: '#contact',
-  resume: '#contact',
+  linkedin: 'https://linkedin.com/in/nwosuifeanyiemmanuel',
+  twitter: 'https://twitter.com/chifez4u',
+  resume: '/resume.pdf',
   copyright: '© 2026',
 } as const
 
@@ -29,7 +30,7 @@ export const INDEX_ENTRIES: IndexEntry[] = [
     year: '2025—26',
     name: 'MeetLite',
     what: 'Edge video, private assistant, a benchmark I withdrew',
-    image: '/assets/meetlite-backdrop.jpg',
+    image: '/assets/meetlite-live.jpg',
     slug: 'meetlite',
   },
   {
@@ -49,8 +50,8 @@ export const INDEX_ENTRIES: IndexEntry[] = [
   {
     year: '2026',
     name: 'TaxBracket AI',
-    what: 'Nigerian tax with a zero-LLM kernel and citations',
-    image: '/assets/taxbracket-backdrop.jpg',
+    what: 'Spatial PDF/OCR parsing, SHA-256 dedup, zero-AI tax kernel',
+    image: '/assets/taxbracket-ui.png',
     slug: 'taxbracket',
   },
 ]
