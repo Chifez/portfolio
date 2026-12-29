@@ -1,0 +1,9 @@
+# Keep .output/ and node_modules/ for Antigravity Apps Starter Tier (--no-build) direct uploads.
+.git
+.gitignore
+.DS_Store
+.tanstack
+*.log
+.env
+.env.*
+README.md

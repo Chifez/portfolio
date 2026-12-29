@@ -1,0 +1,91 @@
+export interface IndexEntry {
+  year: string
+  name: string
+  what: string
+  image: string
+  slug: string
+}
+
+export interface MethodRule {
+  code: string
+  title: string
+  body: string
+}
+
+export const SITE = {
+  name: 'Emmanuel Nwosu',
+  shortMark: 'E.N. — 6.52°N',
+  role: 'Systems engineer',
+  location: 'Lagos, Nigeria',
+  email: 'nwosuifeanyiemmanuel01@gmail.com',
+  github: 'https://github.com/Chifez',
+  linkedin: '#contact',
+  resume: '#contact',
+  copyright: '© 2026',
+} as const
+
+export const INDEX_ENTRIES: IndexEntry[] = [
+  {
+    year: '2025—26',
+    name: 'MeetLite',
+    what: 'Edge video, private assistant, a benchmark I withdrew',
+    image: '/assets/meetlite-backdrop.jpg',
+    slug: 'meetlite',
+  },
+  {
+    year: '2026',
+    name: 'MotionSlides',
+    what: 'Agentic presentation studio + remote MCP server',
+    image: '/assets/motionslides-og.png',
+    slug: 'motionslides',
+  },
+  {
+    year: '2026',
+    name: 'PulseRide',
+    what: 'Ride-hailing dispatch, Redis GEO, negotiated quotes',
+    image: '/assets/pulseride-map.jpg',
+    slug: 'pulseride',
+  },
+  {
+    year: '2026',
+    name: 'TaxBracket AI',
+    what: 'Nigerian tax with a zero-LLM kernel and citations',
+    image: '/assets/taxbracket-backdrop.jpg',
+    slug: 'taxbracket',
+  },
+]
+
+export const METHOD_RULES: MethodRule[] = [
+  {
+    code: 'R.01',
+    title: 'No number without the harness that made it.',
+    body: 'A p95 is only as honest as what the load test counted. I read the harness before I quote the result.',
+  },
+  {
+    code: 'R.02',
+    title: 'Never let a model do arithmetic, access control or geometry.',
+    body: 'It turns fuzzy intent into typed structure. Code I can audit does the rest.',
+  },
+  {
+    code: 'R.03',
+    title: 'Retry what you can name. Fail on what you can’t.',
+    body: 'Blanket retries turn one bug into a quiet outage. Bounded, allowlisted, logged.',
+  },
+  {
+    code: 'R.04',
+    title: 'Fail closed. Verify open.',
+    body: 'Missing consent, stale heartbeat, bad citation — the default answer is no, and the evidence is visible.',
+  },
+  {
+    code: 'R.05',
+    title: 'Expand, migrate, verify, contract.',
+    body: 'Every cutover stays reversible until telemetry says it’s safe — shadow, canary, then delete.',
+  },
+]
+
+export const OFF_THE_CLOCK = [
+  { label: 'Playing', text: 'Chess. Same pleasure as architecture: sit with a position until the move stops being a guess.' },
+  { label: 'Listening', text: 'Burna Boy and Drake, mostly.' },
+  { label: 'Watching', text: 'Silicon Valley — the only show that gets arguing about architecture right.' },
+  { label: 'Learning', text: 'Go, by hand, no agent. A compiler first, then a small container runtime.' },
+] as const
