@@ -149,7 +149,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:rgba(20,18,16,.07);pad
 .reel-title .ch{display:inline-block;will-change:transform}
 
 /* ruled paper case-file sheet */
-.sheet{position:absolute;z-index:4;right:var(--pad);top:50%;width:min(540px,42vw);max-height:calc(100svh - 150px);overflow:hidden;
+.sheet{position:absolute;z-index:4;right:var(--pad);top:50%;width:min(540px,42vw);max-height:calc(100svh - 108px);overflow-y:auto;
   background:var(--paper);color:var(--ink);padding:clamp(20px,2vw,30px) clamp(20px,2.2vw,32px) clamp(18px,1.8vw,26px);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 2px 0 rgba(255,255,255,.4) inset;transform:translate(0,-50%);font-size:14.5px;line-height:1.48}
 .sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
