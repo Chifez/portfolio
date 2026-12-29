@@ -379,6 +379,15 @@ function CaseStudyPage() {
             <Link to="/">← All systems</Link>
             <span>{SITE.name}</span>
             <span>{SITE.location}</span>
+            <a href={SITE.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+            <a href={SITE.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href={SITE.resume} target="_blank" rel="noreferrer">
+              Résumé ↗
+            </a>
             <span>{SITE.copyright}</span>
           </footer>
         </section>
