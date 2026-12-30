@@ -8,7 +8,7 @@ const FAVICON_DATA_URI =
 
 const SITE_TITLE = 'Emmanuel Nwosu — What not to trust'
 const SITE_DESCRIPTION =
-  'Emmanuel Nwosu, systems engineer in Lagos. A record of engineering decisions: what I weighed, what I threw away, and what it cost.'
+  'Emmanuel Nwosu, software engineer in Lagos. A record of engineering decisions: what I weighed, what I threw away, and what it cost.'
 
 export const Route = createRootRoute({
   head: () => ({

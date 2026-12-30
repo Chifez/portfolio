@@ -716,7 +716,7 @@ function HomePage() {
           </div>
           <div className="hero-foot">
             <p className="hero-sub">
-              A benchmark. A model’s output. A retry. A bank statement. I’m Emmanuel — a systems
+              A benchmark. A model’s output. A retry. A bank statement. I’m Emmanuel — a software
               engineer in Lagos, and this is a record of what I refused to believe until I’d proven
               it.
             </p>

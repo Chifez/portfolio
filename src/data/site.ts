@@ -15,7 +15,7 @@ export interface MethodRule {
 export const SITE = {
   name: 'Emmanuel Nwosu',
   shortMark: 'E.N. — 6.52°N',
-  role: 'Systems engineer',
+  role: 'Software engineer',
   location: 'Lagos, Nigeria',
   email: 'nwosuifeanyiemmanuel01@gmail.com',
   phone: '+2349070712068',
