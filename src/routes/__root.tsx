@@ -4,7 +4,7 @@ import appCss from '@/styles/app.css?url'
 import { CustomCursor } from '@/components/CustomCursor'
 
 const FAVICON_DATA_URI =
-  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230D0C0B'/><circle cx='50' cy='50' r='42' fill='none' stroke='%23E1361F' stroke-width='3'/><g transform='scale(0.66) translate(25.5,25.5)' stroke='%23EEEAE1' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M20 30H50'/><path d='M20 50H50'/><path d='M20 70H50'/><path d='M50 30V70M50 30L70 50M70 50L90 30V70'/></g></svg>"
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>circle,path{stroke:%23141210}@media(prefers-color-scheme:dark){circle,path{stroke:%23EEEAE1}}</style><circle cx='50' cy='50' r='45' fill='none' stroke-width='4'/><g transform='scale(0.68) translate(23.5,23.5)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M20 30H50'/><path d='M20 50H50'/><path d='M20 70H50'/><path d='M50 30V70M50 30L70 50M70 50L90 30V70'/></g></svg>"
 
 const SITE_TITLE = 'Emmanuel Nwosu — What not to trust'
 const SITE_DESCRIPTION =

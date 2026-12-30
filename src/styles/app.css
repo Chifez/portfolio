@@ -92,9 +92,9 @@ code{font-family:var(--f-mono);font-size:.86em;background:rgba(20,18,16,.07);pad
 .ht-2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(64px,13.6vw,250px);letter-spacing:-.03em;text-align:right;margin-top:-.06em;line-height:.9}
 .ht-2 em{font-style:normal}
 .rd{position:relative;display:inline-block}
-.rd .bar{position:absolute;left:-.04em;right:-.04em;top:.12em;bottom:.08em;background:var(--ink);transform-origin:right;pointer-events:none}
-.hero-kicker .rd .bar{top:-.1em;bottom:-.1em}
-.ht-2 .rd .bar{top:.2em;bottom:.1em}
+.rd .bar{position:absolute;z-index:2;left:-.06em;right:-.06em;top:-.08em;bottom:-.06em;background:var(--ink);transform-origin:right;pointer-events:none}
+.hero-kicker .rd .bar{top:-.16em;bottom:-.16em}
+.ht-2 .rd .bar{top:-.02em;bottom:-.06em;left:-.06em;right:-.14em}
 .circ{margin-left:.08em}
 .circ .mark-circle{left:-15%;top:-24%;width:130%;height:148%;stroke-width:2.5}
 .hero-foot{display:grid;grid-template-columns:minmax(0,26em) 1fr auto;gap:24px;align-items:end;margin-top:40px}

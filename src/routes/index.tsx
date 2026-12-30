@@ -558,6 +558,7 @@ function HomePage() {
 
       if (playIntro) {
         gsap.set('.hero-foot > *, .hero-kicker', { autoAlpha: 0, y: 20 })
+        gsap.set('.hero .rd .w', { clipPath: 'inset(-20% 100% -20% -20%)' })
         gsap.set('.nav', { autoAlpha: 0 })
         const count = $('.loader-count')
         const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
@@ -583,12 +584,17 @@ function HomePage() {
           )
           .to('.hero-kicker', { autoAlpha: 1, y: 0, duration: 1 }, 2.15)
           .to('.hero .rd .bar', { scaleX: 0, duration: 1.1, stagger: 0.12, ease: 'expo.inOut' }, 2.2)
-          .add(draw($('.hero .mark-circle'), { duration: 1.1, ease: 'power2.inOut' }), 3.0)
+          .to(
+            '.hero .rd .w',
+            { clipPath: 'inset(-20% -20% -20% -20%)', duration: 1.1, stagger: 0.12, ease: 'expo.inOut' },
+            2.2,
+          )
+          .add(draw($('.hero .mark-circle'), { duration: 1.1, ease: 'power2.inOut' }), 3.1)
           .fromTo(
             '.ht-2 .red',
             { scale: 0, transformOrigin: '50% 80%' },
             { scale: 1, duration: 0.8, ease: 'back.out(3)' },
-            3.2,
+            3.45,
           )
           .to('.hero-foot > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 2.9)
           .to('.nav', { autoAlpha: 1, duration: 1 }, 3.0)
