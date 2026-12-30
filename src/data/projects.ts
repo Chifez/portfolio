@@ -32,6 +32,8 @@ export interface ProjectCaseStudy {
   role: string
   stack: string
   status: string
+  statusBadge: string
+  isLive: boolean
   repoUrl?: string
   repoLabel?: string
   liveUrl?: string
@@ -70,158 +72,8 @@ export interface ProjectCaseStudy {
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    slug: 'meetlite',
-    indexLabel: '01 / 04',
-    featured: true,
-    title: 'MeetLite',
-    tags: 'Real-time · Edge · Private AI',
-    year: '2025 — 2026',
-    role: 'Lead engineer · solo',
-    stack: 'TypeScript, Cloudflare Realtime SFU, Durable Objects, PostgreSQL, Mediasoup fallback',
-    status: 'Live at meetlite.app · active monorepo',
-    repoUrl: 'https://github.com/Chifez/meetlite',
-    repoLabel: 'github.com/Chifez/meetlite',
-    liveUrl: 'https://meetlite.app',
-    media: {
-      type: 'image',
-      src: '/assets/meetlite-live.jpg',
-      alt: 'Live capture of meetlite.app in dark mode showing video conferencing and multiplayer architecture whiteboard',
-    },
-    reel: {
-      caseNumber: 'Case file 01',
-      wallHeadline: 'My own benchmark was lying to me.',
-      wallBody:
-        'k6 reported 2,800 sockets a second. Then I read what it counted: HTTP 101 upgrades on the wrong path, shared identities, rate-limit bypasses, one run. A connection isn’t a participant.',
-      rejectedA: 'Ship the numbers — they looked great in a deck',
-      rejectedB: 'Loosen thresholds until the suite goes green',
-      acceptedPrefix: 'Stamp it ',
-      acceptedHighlight: 'INVALIDATED',
-      acceptedSuffix: '. Rebuild: real Ed25519 admission, isolated identities, wait for the joined ack',
-      cost: 'No defensible capacity figure today. I’d rather publish that than a fiction.',
-      metrics: [
-        { value: 20.05, decimals: 2, label: 'ms join p95 — protocol check, not capacity' },
-        { value: 310, label: 'backend tests across 86 suites' },
-        { prefix: '$', value: 0.133, decimals: 3, label: 'per hour vs a $0.15 cost ceiling' },
-      ],
-    },
-    deepDive: {
-      subtitle:
-        'Multi-tenant video conferencing on Cloudflare Realtime SFU with Durable Object coordination, zoned RFC 5545 recurrence, and an ephemeral, citation-verified meeting assistant.',
-      pullQuote: 'Fail closed. Verify open.',
-      why: [
-        'Early conferencing prototypes collapse under participant fan-out, burn money on inter-region egress, and bolt on AI summaries by uploading raw audio to third-party servers that retain confidential calls.',
-        'Adding a meeting bot makes it worse: an uninvited participant on the roster, duplicate browser uploads, and transcripts stored beside shared chat. I wanted media scaled on anycast edge infrastructure and an assistant that is private by construction.',
-      ],
-      constraints: [
-        { label: 'Honest telemetry', detail: 'Every benchmark must authenticate real capabilities and wait for protocol acknowledgement — never count bare socket upgrades.' },
-        { label: 'Privacy', detail: 'Two-gate consent (default off), zero MeetLite retention on private Q&A (browser memory only), and fail-closed on stale >15s heartbeats.' },
-        { label: 'Timezones', detail: 'Recurring calls must preserve wall-clock intent across DST shifts, not drift by an hour when clocks spring forward.' },
-      ],
-      architectureSteps: [
-        { step: '01', title: 'Attendee browser', detail: 'Requests short-lived Ed25519 capability tokens from control plane; holds ephemeral private assistant history strictly in memory.' },
-        { step: '02', title: 'Edge Room Coordinator (Durable Object)', detail: 'Verifies Ed25519 tokens locally with zero DB calls; manages room presence, CRDT snapshot compaction, and spend alarms.' },
-        { step: '03', title: 'Cloudflare Realtime SFU', detail: 'Routes WebRTC media over anycast without egress fees (with Mediasoup kept behind VITE_MEDIA_ENGINE as an on-prem fallback).' },
-        { step: '04', title: 'Single-egress transcription lane', detail: 'Pulls audio server-side directly from SFU tracks using {participantId, publicationId} for attribution without diarization; promotes >8s turns from Whisper microbatches to Deepgram Nova-3.' },
-        { step: '05', title: 'CitationVerifier → Private SSE', detail: 'Streams answers exclusively to the requesting participant. Any claim without grounded transcript segments fails closed with INSUFFICIENT_EVIDENCE.' },
-      ],
-      adrs: [
-        {
-          id: 'ADR-01',
-          title: 'Cloudflare Realtime SFU + Durable Objects',
-          context: 'Where do media routing and single-room coordination live?',
-          accepted: {
-            name: 'Cloudflare Realtime SFU & Durable Objects',
-            reason: 'Anycast media with zero egress fees and single-actor room consistency; Mediasoup stays available behind a feature flag.',
-          },
-          rejected: {
-            name: 'Self-hosted Mediasoup fleet on AWS',
-            reason: 'Stateful VM fleets, TURN topology maintenance, manual autoscaling, and punishing inter-region egress bills.',
-          },
-          cost: 'Custom signalling negotiation adapters, DO SQLite write-amplification discipline, and strict spend alarms.',
-        },
-        {
-          id: 'ADR-02',
-          title: 'Zoned RFC 5545 RRULE recurrence engine',
-          context: 'How should recurring meetings survive DST transitions and edit scopes?',
-          accepted: {
-            name: 'Zoned RRULE + rolling materialization + transactional outbox',
-            reason: 'Preserves wall-clock intent (09:00 America/New_York stays 09:00 across March DST) with this/following/series edit scopes.',
-          },
-          rejected: {
-            name: 'Store UTC timestamps + date-fns UI preview',
-            reason: 'UTC shifts wall-clock hours on DST, and date-fns addMonths disagreed with RFC BYMONTHDAY=31 (Jan 31→Feb 28→Mar 28 vs Jan 31→Mar 31).',
-          },
-          cost: 'Staged shadow comparison, canary cohorts, and contraction rollout (MLTR-00..09).',
-        },
-        {
-          id: 'ADR-03',
-          title: 'Single-egress SFU audio + two-tier ASR',
-          context: 'How does live audio reach transcription without punishing attendees?',
-          accepted: {
-            name: 'Server-side SFU media adapter',
-            reason: 'Zero duplicate client upload bandwidth and exact speaker attribution from SFU track metadata without flaky diarization.',
-          },
-          rejected: {
-            name: 'Browser chunk recording & upload',
-            reason: 'Doubles upstream bandwidth, drains mobile batteries, and loses clean per-speaker isolation.',
-          },
-          cost: 'Owning server-side audio lanes, per-track VAD, and Whisper→Deepgram promotion thresholds.',
-        },
-        {
-          id: 'ADR-04',
-          title: 'Ephemeral private sessions & fail-closed citations',
-          context: 'How do we prevent private participant questions from leaking or hallucinating?',
-          accepted: {
-            name: 'In-memory private SSE + CitationVerifier',
-            reason: 'Zero MeetLite storage for private Q&A; ungrounded answers return INSUFFICIENT_EVIDENCE instead of guessing.',
-          },
-          rejected: {
-            name: 'Shared chatbot table beside meeting chat',
-            reason: 'Exposes private queries to hosts and workspace admins, creating compliance liability.',
-          },
-          cost: 'Occasionally rejects borderline answers when a spoken turn splits across VAD boundaries.',
-        },
-      ],
-      incidents: [
-        {
-          tag: 'Audit · Self-Invalidated',
-          title: 'Withdrawing my own 2,800 ws/s benchmark',
-          body: 'docs/performance/capacity-measurement-report.md is stamped INVALIDATED. The first k6 coordinator script hit the wrong WebSocket route, shared identities, bypassed rate limits, and counted HTTP 101 upgrades without waiting for capability admission or a joined ack. I rebuilt the harness against /rooms/:roomId/websocket with isolated VU credentials and recorded the verdict plainly: protocol validation passes (52/52 admitted, 20.05 ms join p95 at 2 VUs), and there is no defensible CCU figure yet.',
-        },
-        {
-          tag: 'Bug · Port Exhaustion',
-          title: 'Mediasoup transport leak on disconnect vs disconnecting',
-          body: 'Cleanup ran on Socket.IO’s disconnect event instead of disconnecting — after room memberships had already been cleared. Transports leaked silently until all 101 local RTC ports were exhausted. Fixed the hook timing and added a lifecycle regression test.',
-        },
-        {
-          tag: 'Bug · Calendar Drift',
-          title: 'Three recurrence failures at once',
-          body: 'A weekly 09:00 America/New_York series expanded to 09:00, 10:00, 10:00 across March DST; a query looked for recurrenceId instead of parentRecurrenceId; and DTSTART expanded twice, duplicating the first occurrence. Replacing the ad-hoc loop with a single zoned RRULE engine and idempotent materialization eliminated all three.',
-        },
-      ],
-      measured: [
-        { figure: '310', detail: 'backend unit & contract tests across 86 suites' },
-        { figure: '20.05 ms', detail: 'corrected coordinator join p95 (52/52 admitted, protocol validation)' },
-        { figure: '1,000', detail: 'concurrent DB queries through a 5-connection pool with zero leaks' },
-        { figure: '$0.133/hr', detail: 'measured cost guardrail against a $0.15/hr ceiling' },
-      ],
-      openTargets: [
-        'Run real multi-VU capacity benchmarks before claiming any CCU figure (earlier 216 req/s, 2,800 ws/s, and 50-transport figures remain explicitly invalidated).',
-        'Resolve failing unit test flagged in the root verification report before cutting production release.',
-        'Automate Ed25519 JWKS rotation through Cloudflare KV for zero-restart key swaps.',
-      ],
-      gallery: [
-        {
-          src: '/assets/meetlite-room.jpg',
-          alt: 'MeetLite multiplayer whiteboard with live cursors and video call participant tiles',
-          caption: 'Live capture from meetlite.app — multiplayer architecture whiteboard alongside WebRTC participant tiles',
-        },
-      ],
-    },
-  },
-  {
     slug: 'motionslides',
-    indexLabel: '02 / 04',
+    indexLabel: '01 / 04',
     featured: true,
     title: 'MotionSlides',
     tags: 'Canvas · Motion · Agents · MCP',
@@ -229,6 +81,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     role: 'Creator · solo · live',
     stack: 'TanStack Start, Cloudflare Workers, Drizzle, PostgreSQL, ELK, Puppeteer + FFmpeg',
     status: 'Live at motionslides.app · public docs & MCP',
+    statusBadge: 'Live',
+    isLive: true,
     repoUrl: 'https://github.com/Chifez/motion-slides',
     repoLabel: 'github.com/Chifez/motion-slides',
     liveUrl: 'https://motionslides.app',
@@ -238,7 +92,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       alt: 'Live capture of motionslides.app landing UI — Presentations engineered for systems, code, and motion',
     },
     reel: {
-      caseNumber: 'Case file 02',
+      caseNumber: 'Case file 01',
       wallHeadline: 'It looked like one outage. It was four bugs.',
       wallBody:
         '“Sync failed (Offline)” was really schema drift. Under it: OAuth state, an MCP 401 missing invalid_token so Claude never refreshed, and a retry helper that never looked inside error.cause.',
@@ -370,6 +224,157 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
+    slug: 'meetlite',
+    indexLabel: '02 / 04',
+    featured: true,
+    title: 'MeetLite',
+    tags: 'Real-time · Edge · Private AI',
+    year: '2025 — 2026',
+    role: 'Lead engineer · solo',
+    stack: 'TypeScript, Cloudflare Realtime SFU, Durable Objects, PostgreSQL, Mediasoup fallback',
+    status: 'In development · active monorepo (not yet publicly deployed)',
+    statusBadge: 'In development',
+    isLive: false,
+    repoUrl: 'https://github.com/Chifez/meetlite',
+    repoLabel: 'github.com/Chifez/meetlite',
+    media: {
+      type: 'image',
+      src: '/assets/meetlite-live.jpg',
+      alt: 'MeetLite dark-mode interface showing video conferencing and multiplayer architecture whiteboard',
+    },
+    reel: {
+      caseNumber: 'Case file 02',
+      wallHeadline: 'My own benchmark was lying to me.',
+      wallBody:
+        'k6 reported 2,800 sockets a second. Then I read what it counted: HTTP 101 upgrades on the wrong path, shared identities, rate-limit bypasses, one run. A connection isn’t a participant.',
+      rejectedA: 'Ship the numbers — they looked great in a deck',
+      rejectedB: 'Loosen thresholds until the suite goes green',
+      acceptedPrefix: 'Stamp it ',
+      acceptedHighlight: 'INVALIDATED',
+      acceptedSuffix: '. Rebuild: real Ed25519 admission, isolated identities, wait for the joined ack',
+      cost: 'No defensible capacity figure today. I’d rather publish that than a fiction.',
+      metrics: [
+        { value: 20.05, decimals: 2, label: 'ms join p95 — protocol check, not capacity' },
+        { value: 310, label: 'backend tests across 86 suites' },
+        { prefix: '$', value: 0.133, decimals: 3, label: 'per hour vs a $0.15 cost ceiling' },
+      ],
+    },
+    deepDive: {
+      subtitle:
+        'Multi-tenant video conferencing on Cloudflare Realtime SFU with Durable Object coordination, zoned RFC 5545 recurrence, and an ephemeral, citation-verified meeting assistant.',
+      pullQuote: 'Fail closed. Verify open.',
+      why: [
+        'Early conferencing prototypes collapse under participant fan-out, burn money on inter-region egress, and bolt on AI summaries by uploading raw audio to third-party servers that retain confidential calls.',
+        'Adding a meeting bot makes it worse: an uninvited participant on the roster, duplicate browser uploads, and transcripts stored beside shared chat. I wanted media scaled on anycast edge infrastructure and an assistant that is private by construction.',
+      ],
+      constraints: [
+        { label: 'Honest telemetry', detail: 'Every benchmark must authenticate real capabilities and wait for protocol acknowledgement — never count bare socket upgrades.' },
+        { label: 'Privacy', detail: 'Two-gate consent (default off), zero MeetLite retention on private Q&A (browser memory only), and fail-closed on stale >15s heartbeats.' },
+        { label: 'Timezones', detail: 'Recurring calls must preserve wall-clock intent across DST shifts, not drift by an hour when clocks spring forward.' },
+      ],
+      architectureSteps: [
+        { step: '01', title: 'Attendee browser', detail: 'Requests short-lived Ed25519 capability tokens from control plane; holds ephemeral private assistant history strictly in memory.' },
+        { step: '02', title: 'Edge Room Coordinator (Durable Object)', detail: 'Verifies Ed25519 tokens locally with zero DB calls; manages room presence, CRDT snapshot compaction, and spend alarms.' },
+        { step: '03', title: 'Cloudflare Realtime SFU', detail: 'Routes WebRTC media over anycast without egress fees (with Mediasoup kept behind VITE_MEDIA_ENGINE as an on-prem fallback).' },
+        { step: '04', title: 'Single-egress transcription lane', detail: 'Pulls audio server-side directly from SFU tracks using {participantId, publicationId} for attribution without diarization; promotes >8s turns from Whisper microbatches to Deepgram Nova-3.' },
+        { step: '05', title: 'CitationVerifier → Private SSE', detail: 'Streams answers exclusively to the requesting participant. Any claim without grounded transcript segments fails closed with INSUFFICIENT_EVIDENCE.' },
+      ],
+      adrs: [
+        {
+          id: 'ADR-01',
+          title: 'Cloudflare Realtime SFU + Durable Objects',
+          context: 'Where do media routing and single-room coordination live?',
+          accepted: {
+            name: 'Cloudflare Realtime SFU & Durable Objects',
+            reason: 'Anycast media with zero egress fees and single-actor room consistency; Mediasoup stays available behind a feature flag.',
+          },
+          rejected: {
+            name: 'Self-hosted Mediasoup fleet on AWS',
+            reason: 'Stateful VM fleets, TURN topology maintenance, manual autoscaling, and punishing inter-region egress bills.',
+          },
+          cost: 'Custom signalling negotiation adapters, DO SQLite write-amplification discipline, and strict spend alarms.',
+        },
+        {
+          id: 'ADR-02',
+          title: 'Zoned RFC 5545 RRULE recurrence engine',
+          context: 'How should recurring meetings survive DST transitions and edit scopes?',
+          accepted: {
+            name: 'Zoned RRULE + rolling materialization + transactional outbox',
+            reason: 'Preserves wall-clock intent (09:00 America/New_York stays 09:00 across March DST) with this/following/series edit scopes.',
+          },
+          rejected: {
+            name: 'Store UTC timestamps + date-fns UI preview',
+            reason: 'UTC shifts wall-clock hours on DST, and date-fns addMonths disagreed with RFC BYMONTHDAY=31 (Jan 31→Feb 28→Mar 28 vs Jan 31→Mar 31).',
+          },
+          cost: 'Staged shadow comparison, canary cohorts, and contraction rollout (MLTR-00..09).',
+        },
+        {
+          id: 'ADR-03',
+          title: 'Single-egress SFU audio + two-tier ASR',
+          context: 'How does live audio reach transcription without punishing attendees?',
+          accepted: {
+            name: 'Server-side SFU media adapter',
+            reason: 'Zero duplicate client upload bandwidth and exact speaker attribution from SFU track metadata without flaky diarization.',
+          },
+          rejected: {
+            name: 'Browser chunk recording & upload',
+            reason: 'Doubles upstream bandwidth, drains mobile batteries, and loses clean per-speaker isolation.',
+          },
+          cost: 'Owning server-side audio lanes, per-track VAD, and Whisper→Deepgram promotion thresholds.',
+        },
+        {
+          id: 'ADR-04',
+          title: 'Ephemeral private sessions & fail-closed citations',
+          context: 'How do we prevent private participant questions from leaking or hallucinating?',
+          accepted: {
+            name: 'In-memory private SSE + CitationVerifier',
+            reason: 'Zero MeetLite storage for private Q&A; ungrounded answers return INSUFFICIENT_EVIDENCE instead of guessing.',
+          },
+          rejected: {
+            name: 'Shared chatbot table beside meeting chat',
+            reason: 'Exposes private queries to hosts and workspace admins, creating compliance liability.',
+          },
+          cost: 'Occasionally rejects borderline answers when a spoken turn splits across VAD boundaries.',
+        },
+      ],
+      incidents: [
+        {
+          tag: 'Audit · Self-Invalidated',
+          title: 'Withdrawing my own 2,800 ws/s benchmark',
+          body: 'docs/performance/capacity-measurement-report.md is stamped INVALIDATED. The first k6 coordinator script hit the wrong WebSocket route, shared identities, bypassed rate limits, and counted HTTP 101 upgrades without waiting for capability admission or a joined ack. I rebuilt the harness against /rooms/:roomId/websocket with isolated VU credentials and recorded the verdict plainly: protocol validation passes (52/52 admitted, 20.05 ms join p95 at 2 VUs), and there is no defensible CCU figure yet.',
+        },
+        {
+          tag: 'Bug · Port Exhaustion',
+          title: 'Mediasoup transport leak on disconnect vs disconnecting',
+          body: 'Cleanup ran on Socket.IO’s disconnect event instead of disconnecting — after room memberships had already been cleared. Transports leaked silently until all 101 local RTC ports were exhausted. Fixed the hook timing and added a lifecycle regression test.',
+        },
+        {
+          tag: 'Bug · Calendar Drift',
+          title: 'Three recurrence failures at once',
+          body: 'A weekly 09:00 America/New_York series expanded to 09:00, 10:00, 10:00 across March DST; a query looked for recurrenceId instead of parentRecurrenceId; and DTSTART expanded twice, duplicating the first occurrence. Replacing the ad-hoc loop with a single zoned RRULE engine and idempotent materialization eliminated all three.',
+        },
+      ],
+      measured: [
+        { figure: '310', detail: 'backend unit & contract tests across 86 suites' },
+        { figure: '20.05 ms', detail: 'corrected coordinator join p95 (52/52 admitted, protocol validation)' },
+        { figure: '1,000', detail: 'concurrent DB queries through a 5-connection pool with zero leaks' },
+        { figure: '$0.133/hr', detail: 'measured cost guardrail against a $0.15/hr ceiling' },
+      ],
+      openTargets: [
+        'Run real multi-VU capacity benchmarks before claiming any CCU figure (earlier 216 req/s, 2,800 ws/s, and 50-transport figures remain explicitly invalidated).',
+        'Resolve failing unit test flagged in the root verification report before cutting production release.',
+        'Automate Ed25519 JWKS rotation through Cloudflare KV for zero-restart key swaps.',
+      ],
+      gallery: [
+        {
+          src: '/assets/meetlite-room.jpg',
+          alt: 'MeetLite multiplayer whiteboard with live cursors and video call participant tiles',
+          caption: 'MeetLite room preview — multiplayer architecture whiteboard alongside WebRTC participant tiles',
+        },
+      ],
+    },
+  },
+  {
     slug: 'pulseride',
     indexLabel: '03 / 04',
     featured: true,
@@ -378,7 +383,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: '2026',
     role: 'Solo · mobile + backend + ops',
     stack: 'Expo React Native, Hono, Socket.IO + Redis Adapter, Prisma, PostgreSQL 16, Redis 7 GEO',
-    status: 'Phases 1–7 built · undeployed',
+    status: 'In development · phases 1–7 built, not yet deployed',
+    statusBadge: 'In development',
+    isLive: false,
     media: {
       type: 'image',
       src: '/assets/pulseride-hero.jpg',
@@ -505,7 +512,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: '2026',
     role: 'Creator and lead architect · solo',
     stack: 'TanStack Start, PostgreSQL, Drizzle, pgvector, pg-boss, Cloudflare R2, pdfjs-dist, Tesseract.js',
-    status: 'Deployed on taxbracketai.com (Railway paused) · public repo',
+    status: 'Deployment paused · public repo (active development)',
+    statusBadge: 'Deployment paused',
+    isLive: false,
     repoUrl: 'https://github.com/Chifez/tax-bracket',
     repoLabel: 'github.com/Chifez/tax-bracket',
     media: {
@@ -616,8 +625,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
         },
         {
           tag: 'Honesty Note · Open Gaps',
-          title: 'No automated test suite yet & Railway hosting paused',
-          body: 'TaxBracket AI was live at taxbracketai.com on Railway (paused while unpaid), and while the parser, normalizer, deduplicator, pg-boss worker, and tax kernel are all built in Chifez/tax-bracket, there are still zero unit/integration test files in the repo and Tier-3 Python fallback isn’t wired in yet.',
+          title: 'No automated test suite yet & hosting paused',
+          body: 'TaxBracket AI’s Railway deployment is currently paused, and while the parser, normalizer, deduplicator, pg-boss worker, and tax kernel are all built in Chifez/tax-bracket, there are still zero unit/integration test files in the repo and Tier-3 Python fallback isn’t wired in yet.',
         },
       ],
       measured: [
@@ -629,7 +638,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       openTargets: [
         'Add Vitest unit & fixture tests covering tax-calculator.ts, normalizer.ts, and deduplicator.ts (0 test files today).',
         'Wire the existing Python pdfplumber microservice as Tier-3 fallback when OCR yields <50 chars.',
-        'Re-enable Railway hosting for taxbracketai.com or migrate alongside the portfolio.',
+        'Re-enable Railway hosting or migrate deployment once the test suite is in place.',
       ],
       gallery: [
         {

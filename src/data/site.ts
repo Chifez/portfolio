@@ -2,6 +2,8 @@ export interface IndexEntry {
   year: string
   name: string
   what: string
+  statusBadge: string
+  isLive: boolean
   image: string
   slug: string
 }
@@ -28,23 +30,29 @@ export const SITE = {
 
 export const INDEX_ENTRIES: IndexEntry[] = [
   {
+    year: '2026',
+    name: 'MotionSlides',
+    what: 'Agentic presentation studio + remote MCP server',
+    statusBadge: 'Live',
+    isLive: true,
+    image: '/assets/motionslides-landing.jpg',
+    slug: 'motionslides',
+  },
+  {
     year: '2025—26',
     name: 'MeetLite',
     what: 'Edge video, private assistant, a benchmark I withdrew',
+    statusBadge: 'In development',
+    isLive: false,
     image: '/assets/meetlite-live.jpg',
     slug: 'meetlite',
   },
   {
     year: '2026',
-    name: 'MotionSlides',
-    what: 'Agentic presentation studio + remote MCP server',
-    image: '/assets/motionslides-landing.jpg',
-    slug: 'motionslides',
-  },
-  {
-    year: '2026',
     name: 'PulseRide',
     what: 'Ride-hailing dispatch, Redis GEO, negotiated quotes',
+    statusBadge: 'In development',
+    isLive: false,
     image: '/assets/pulseride-hero.jpg',
     slug: 'pulseride',
   },
@@ -52,6 +60,8 @@ export const INDEX_ENTRIES: IndexEntry[] = [
     year: '2026',
     name: 'TaxBracket AI',
     what: 'Spatial PDF/OCR parsing, SHA-256 dedup, zero-AI tax kernel',
+    statusBadge: 'Deployment paused',
+    isLive: false,
     image: '/assets/taxbracket-ui.png',
     slug: 'taxbracket',
   },

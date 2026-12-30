@@ -814,7 +814,13 @@ function HomePage() {
               </div>
               <div className="reel-shade" />
               <div className="reel-top mono">
-                <span>{project.indexLabel}</span>
+                <span className="reel-top-left">
+                  <span>{project.indexLabel}</span>
+                  <span className={`status-pill status-pill-dark ${project.isLive ? 'is-live' : ''}`}>
+                    {project.isLive && <i className="status-dot" aria-hidden="true" />}
+                    {project.statusBadge}
+                  </span>
+                </span>
                 <span>{project.tags}</span>
                 <span>{project.year}</span>
               </div>
@@ -932,6 +938,10 @@ function HomePage() {
                   <span className="mono">{entry.year}</span>
                   <span className="ix-name">{entry.name}</span>
                   <span className="ix-what">{entry.what}</span>
+                  <span className={`status-pill ix-status ${entry.isLive ? 'is-live' : ''}`}>
+                    {entry.isLive && <i className="status-dot" aria-hidden="true" />}
+                    {entry.statusBadge}
+                  </span>
                   <span className="mono">↗</span>
                 </Link>
               </li>

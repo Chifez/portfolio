@@ -157,8 +157,14 @@ function CaseStudyPage() {
             <Link to="/" className="cs-back mono">
               ← Back to all systems
             </Link>
-            <p className="mono" style={{ margin: 0, color: 'var(--red)' }}>
-              {project.reel.caseNumber} · {project.tags}
+            <p className="mono cs-eyebrow">
+              <span>
+                {project.reel.caseNumber} · {project.tags}
+              </span>
+              <span className={`status-pill status-pill-dark ${project.isLive ? 'is-live' : ''}`}>
+                {project.isLive && <i className="status-dot" aria-hidden="true" />}
+                {project.statusBadge}
+              </span>
             </p>
             <h1 className="cs-title">{project.title}</h1>
             <p className="cs-sub">{deepDive.subtitle}</p>
