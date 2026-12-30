@@ -233,10 +233,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     repoLabel: 'github.com/Chifez/motion-slides',
     liveUrl: 'https://motionslides.app',
     media: {
-      type: 'video',
-      src: '/assets/motionslides.mp4',
-      poster: '/assets/motionslides-og.png',
-      alt: 'MotionSlides launch video showing interactive diagrams and Magic Move transitions',
+      type: 'image',
+      src: '/assets/motionslides-landing.jpg',
+      alt: 'Live capture of motionslides.app landing UI — Presentations engineered for systems, code, and motion',
     },
     reel: {
       caseNumber: 'Case file 02',
@@ -361,6 +360,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Promote the MCP quality audit from advisory reporting on batch calls to a mandatory post-mutation gate on all writes.',
         'Re-profile 1080p60 export determinism under Page.captureScreenshot.',
       ],
+      gallery: [
+        {
+          src: '/assets/motionslides-canvas.jpg',
+          alt: 'MotionSlides interactive Magic Move AWS VPC architecture diagram on canvas',
+          caption: 'Live capture from motionslides.app — Magic Move spatial continuity across an AWS VPC architecture deck',
+        },
+      ],
     },
   },
   {
@@ -374,9 +380,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: 'Expo React Native, Hono, Socket.IO + Redis Adapter, Prisma, PostgreSQL 16, Redis 7 GEO',
     status: 'Phases 1–7 built · undeployed',
     media: {
-      type: 'map',
-      src: '/assets/pulseride-map.jpg',
-      alt: 'Dark corridor map of Lagos lagoon and Third Mainland Bridge',
+      type: 'image',
+      src: '/assets/pulseride-hero.jpg',
+      alt: 'PulseRide Lagos editorial landing UI with dark corridor map and interactive 3D iPhone driver quotes',
     },
     reel: {
       caseNumber: 'Case file 03',
@@ -480,6 +486,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Change the Redis lock error handler from fail-open to fail-closed.',
         'Run a k6 concurrent-accept storm test to verify zero double-bookings under contention.',
         'Deploy with live Paystack, Termii OTP, and R2 credentials.',
+      ],
+      gallery: [
+        {
+          src: '/assets/pulseride-dispatch.jpg',
+          alt: 'PulseRide Ops Dispatch Tower showing live Lagos fleet map, active trips queue, and security audit inspector',
+          caption: 'PulseRide Ops Console — live Lagos dispatch tower with active trip queue and GPS breadcrumb audit inspector',
+        },
       ],
     },
   },

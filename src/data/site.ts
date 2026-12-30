@@ -38,14 +38,14 @@ export const INDEX_ENTRIES: IndexEntry[] = [
     year: '2026',
     name: 'MotionSlides',
     what: 'Agentic presentation studio + remote MCP server',
-    image: '/assets/motionslides-og.png',
+    image: '/assets/motionslides-landing.jpg',
     slug: 'motionslides',
   },
   {
     year: '2026',
     name: 'PulseRide',
     what: 'Ride-hailing dispatch, Redis GEO, negotiated quotes',
-    image: '/assets/pulseride-map.jpg',
+    image: '/assets/pulseride-hero.jpg',
     slug: 'pulseride',
   },
   {
