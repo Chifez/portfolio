@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { SITE } from '@/data/site'
+import { Logo } from './Logo'
 
 interface NavProps {
   mode: 'home' | 'case-study'
@@ -40,12 +41,19 @@ export function Nav({ mode, chapterNumber = '00', chapterTitle = 'Thesis', onAnc
   return (
     <header className="nav">
       {mode === 'home' ? (
-        <a href="#top" className="nav-name" onClick={(e) => handleHash(e, '#top')}>
-          {SITE.name}
+        <a
+          href="#top"
+          className="nav-name"
+          aria-label={SITE.name}
+          onClick={(e) => handleHash(e, '#top')}
+        >
+          <Logo size={32} />
+          <span>{SITE.name}</span>
         </a>
       ) : (
-        <Link to="/" className="nav-name">
-          {SITE.name}
+        <Link to="/" className="nav-name" aria-label={SITE.name}>
+          <Logo size={32} />
+          <span>{SITE.name}</span>
         </Link>
       )}
 

@@ -4,19 +4,28 @@ import appCss from '@/styles/app.css?url'
 import { CustomCursor } from '@/components/CustomCursor'
 
 const FAVICON_DATA_URI =
-  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230D0C0B'/><circle cx='16' cy='16' r='7' fill='%23E1361F'/></svg>"
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230D0C0B'/><circle cx='50' cy='50' r='42' fill='none' stroke='%23E1361F' stroke-width='3'/><g transform='scale(0.66) translate(25.5,25.5)' stroke='%23EEEAE1' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M20 30H50'/><path d='M20 50H50'/><path d='M20 70H50'/><path d='M50 30V70M50 30L70 50M70 50L90 30V70'/></g></svg>"
+
+const SITE_TITLE = 'Emmanuel Nwosu — What not to trust'
+const SITE_DESCRIPTION =
+  'Emmanuel Nwosu, systems engineer in Lagos. A record of engineering decisions: what I weighed, what I threw away, and what it cost.'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Emmanuel Nwosu — What not to trust' },
-      {
-        name: 'description',
-        content:
-          'Emmanuel Nwosu, systems engineer in Lagos. A record of engineering decisions: what I weighed, what I threw away, and what it cost.',
-      },
+      { title: SITE_TITLE },
+      { name: 'description', content: SITE_DESCRIPTION },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'Emmanuel Nwosu' },
+      { property: 'og:title', content: SITE_TITLE },
+      { property: 'og:description', content: SITE_DESCRIPTION },
+      { property: 'og:image', content: '/og-image.png' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: SITE_TITLE },
+      { name: 'twitter:description', content: SITE_DESCRIPTION },
+      { name: 'twitter:image', content: '/og-image.png' },
     ],
     links: [
       { rel: 'icon', href: FAVICON_DATA_URI },

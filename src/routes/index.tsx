@@ -6,6 +6,7 @@ import Lenis from 'lenis'
 import { FEATURED_PROJECTS } from '@/data/projects'
 import { INDEX_ENTRIES, METHOD_RULES, OFF_THE_CLOCK, SITE } from '@/data/site'
 import { Nav } from '@/components/Nav'
+import { Logo } from '@/components/Logo'
 import { CaseFileSheet } from '@/components/CaseFileSheet'
 import { RedArrow, RedCircle, RedTick } from '@/components/RedPenMarks'
 
@@ -655,9 +656,12 @@ function HomePage() {
       {showLoader && (
         <div className="loader" aria-hidden="true">
           <div className="loader-inner">
-            <p className="mono loader-kicker">
-              Reviewing — <span className="loader-count">000</span>
-            </p>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '22px' }}>
+              <p className="mono loader-kicker" style={{ margin: 0 }}>
+                Reviewing — <span className="loader-count">000</span>
+              </p>
+              <Logo size={30} />
+            </div>
             <div className="loader-lines">
               <span />
               <span />
@@ -665,7 +669,7 @@ function HomePage() {
               <span />
               <span />
             </div>
-            <p className="mono loader-foot">Index of decisions · 2023—2026</p>
+            <p className="mono loader-foot">Index of decisions · 2025—2026</p>
           </div>
         </div>
       )}
